@@ -9,6 +9,7 @@ import {
   parseSpelling,
   resolveSpelling,
   spell,
+  spellDeep,
   speller,
   spellingForCountry,
 } from "../src/index.js";
@@ -85,4 +86,13 @@ test("countryFromDomain reads a country from the domain ending", () => {
   assert.equal(countryFromDomain("school.ie"), "IE");
   assert.equal(countryFromDomain("gmail.com"), undefined);
   assert.equal(countryFromDomain("localhost"), undefined);
+});
+
+test("spellDeep respells strings in plain copy objects and keeps functions", () => {
+  const meta = (name: string) => `Welcome, ${name}`;
+  const copy = { intro: "Your organisation", list: ["colour"], meta, n: 3 };
+  const us = spellDeep(copy, "en-US");
+  assert.deepEqual({ ...us, meta: undefined }, { intro: "Your organization", list: ["color"], meta: undefined, n: 3 });
+  assert.equal(us.meta, meta);
+  assert.equal(spellDeep(copy, "en-GB"), copy);
 });

@@ -93,6 +93,23 @@ export function spell(text: string, spelling: Spelling): string {
 }
 
 /**
+ * Every string in a plain object or array of copy, respelled; anything else
+ * (functions, numbers, class instances) is kept as it is. For a module of copy
+ * such as a wording table, chosen once per page. Never for data people wrote.
+ */
+export function spellDeep<T>(value: T, spelling: Spelling): T {
+  if (spelling !== AMERICAN) return value;
+  if (typeof value === "string") return americanize(value) as T;
+  if (Array.isArray(value)) return value.map((item) => spellDeep(item, spelling)) as T;
+  if (value !== null && typeof value === "object" && Object.getPrototypeOf(value) === Object.prototype) {
+    return Object.fromEntries(
+      Object.entries(value).map(([key, item]) => [key, spellDeep(item, spelling)]),
+    ) as T;
+  }
+  return value;
+}
+
+/**
  * `spell` bound to one spelling. Call it on a string, or use it as a template
  * tag, which respells only the text you wrote and never the values put into
  * it, so a name or title someone typed is left as they typed it:
