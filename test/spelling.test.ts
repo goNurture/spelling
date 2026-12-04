@@ -4,6 +4,7 @@ import { test } from "node:test";
 import {
   americanize,
   countryFromDomain,
+  countryFromLocale,
   countryFromHeaders,
   hasBritishSpelling,
   parseSpelling,
@@ -95,4 +96,12 @@ test("spellDeep respells strings in plain copy objects and keeps functions", () 
   assert.deepEqual({ ...us, meta: undefined }, { intro: "Your organization", list: ["color"], meta: undefined, n: 3 });
   assert.equal(us.meta, meta);
   assert.equal(spellDeep(copy, "en-GB"), copy);
+});
+
+test("countryFromLocale reads the region from a locale tag", () => {
+  assert.equal(countryFromLocale("en-US"), "US");
+  assert.equal(countryFromLocale("en_au"), "AU");
+  assert.equal(countryFromLocale("zh-Hant-TW"), "TW");
+  assert.equal(countryFromLocale("en"), undefined);
+  assert.equal(countryFromLocale(undefined), undefined);
 });

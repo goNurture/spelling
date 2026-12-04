@@ -215,6 +215,17 @@ export function countryFromDomain(domain: string | null | undefined): string | u
   return /^[a-z]{2}$/.test(last) ? last.toUpperCase() : undefined;
 }
 
+/**
+ * The country in a locale tag, when it has one: "en-US" → US, "en_au" → AU,
+ * "en" → undefined. For a platform's own locale setting, such as Microsoft
+ * Teams' context.app.locale, an LTI launch's locale or navigator.language.
+ */
+export function countryFromLocale(locale: string | null | undefined): string | undefined {
+  const parts = (locale ?? "").trim().split(/[-_]/);
+  const region = parts.slice(1).find((part) => /^[A-Za-z]{2}$/.test(part));
+  return region?.toUpperCase();
+}
+
 /** Every British word the list knows, for tooling such as the lint rule and codemod. */
 export function britishWords(): ReadonlyArray<string> {
   return Object.keys(WORDS);
