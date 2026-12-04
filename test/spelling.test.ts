@@ -3,6 +3,7 @@ import { test } from "node:test";
 
 import {
   americanize,
+  countryFromDomain,
   countryFromHeaders,
   hasBritishSpelling,
   parseSpelling,
@@ -74,4 +75,14 @@ test("speller works as a function and as a template tag that skips values", () =
   const org = "Colour Academy";
   assert.equal(sp`Your organisation is ${org}, in colour.`, "Your organization is Colour Academy, in color.");
   assert.equal(speller("en-GB")`Your organisation is ${org}.`, "Your organisation is Colour Academy.");
+});
+
+test("countryFromDomain reads a country from the domain ending", () => {
+  assert.equal(countryFromDomain("school.nsw.edu.au"), "AU");
+  assert.equal(countryFromDomain("school.co.uk"), "GB");
+  assert.equal(countryFromDomain("district.k12.ca.us"), "US");
+  assert.equal(countryFromDomain("harvard.edu"), "US");
+  assert.equal(countryFromDomain("school.ie"), "IE");
+  assert.equal(countryFromDomain("gmail.com"), undefined);
+  assert.equal(countryFromDomain("localhost"), undefined);
 });

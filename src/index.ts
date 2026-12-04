@@ -183,6 +183,21 @@ export function countryFromHeaders(
   return undefined;
 }
 
+/**
+ * The country an organisation's email domain names, when its ending says so:
+ * "school.nsw.edu.au" → AU, "school.co.uk" → GB, "district.k12.ca.us" or a
+ * ".edu" → US. Undefined for ".com", ".org" and other endings that name no
+ * country.
+ */
+export function countryFromDomain(domain: string | null | undefined): string | undefined {
+  const labels = (domain ?? "").trim().toLowerCase().replace(/\.$/, "").split(".");
+  const last = labels.at(-1) ?? "";
+  if (labels.length < 2) return undefined;
+  if (last === "edu") return "US";
+  if (last === "uk") return "GB";
+  return /^[a-z]{2}$/.test(last) ? last.toUpperCase() : undefined;
+}
+
 /** Every British word the list knows, for tooling such as the lint rule and codemod. */
 export function britishWords(): ReadonlyArray<string> {
   return Object.keys(WORDS);
