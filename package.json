@@ -1,0 +1,52 @@
+{
+  "name": "@gonurture/spelling",
+  "version": "1.0.0",
+  "description": "British/American spelling for Nurture product copy, from one shared word list.",
+  "main": "./dist/src/index.js",
+  "scripts": {
+    "build:dictionary": "node scripts/build-dictionary.mjs",
+    "build": "node scripts/build-dictionary.mjs --check && tsc",
+    "prepare": "tsc",
+    "test": "tsc && node --test 'dist/test/*.test.js'",
+    "test:ruby": "ruby -Iruby/lib ruby/test/nurture_spelling_test.rb"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "eslint": "^9.39.5",
+    "react": "^19.3.1",
+    "typescript": "^5.9.3"
+  },
+  "private": true,
+  "type": "module",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./react": {
+      "types": "./dist/src/react.d.ts",
+      "default": "./dist/src/react.js"
+    },
+    "./eslint": {
+      "types": "./dist/src/eslint.d.ts",
+      "default": "./dist/src/eslint.js"
+    },
+    "./dictionary.json": "./dictionary/dictionary.json"
+  },
+  "files": [
+    "dist/src",
+    "dictionary",
+    "scripts/codemod.mjs"
+  ],
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "license": "UNLICENSED"
+}
