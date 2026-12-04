@@ -16,6 +16,9 @@ test("wrap-copy", () => {
       "<input placeholder={sp('Organisation name')} />",
       "<div className='colour-swatch' />",
       "const kind = 'organisation';",
+      "<p>{mode === 'maths' ? a : b}</p>",
+      "<p>{sp`Ask your organisation about ${name}`}</p>",
+      "<p>{css`colour: red`}</p>",
       "if (kind === 'organisation') {}",
       "import x from './colour';",
       { code: "toast(sp('Organisation saved'))", options: [{ strings: "all" }] },
@@ -26,6 +29,7 @@ test("wrap-copy", () => {
       { code: "<input placeholder='Organisation name' />", errors: [{ messageId: "wrap" }] },
       { code: "<p>{open ? 'Hide colours' : 'Show'}</p>", errors: [{ messageId: "wrap" }] },
       { code: "<Button title={`Cancelled ${n}`} />", errors: [{ messageId: "wrap" }] },
+      { code: "<p>{`Your organisation, ${name}`}</p>", errors: [{ messageId: "wrap" }] },
       { code: "toast('Organisation saved')", options: [{ strings: "all" }], errors: [{ messageId: "wrap" }] },
     ],
   });

@@ -92,11 +92,29 @@ export function spell(text: string, spelling: Spelling): string {
   return spelling === AMERICAN ? americanize(text) : text;
 }
 
-/** A `spell` bound to one spelling, to pass around as `sp("…")`. */
-export type Speller = (text: string) => string;
+/**
+ * `spell` bound to one spelling. Call it on a string, or use it as a template
+ * tag, which respells only the text you wrote and never the values put into
+ * it, so a name or title someone typed is left as they typed it:
+ *
+ *   sp("Organisation settings")
+ *   sp`Ask your organisation's admin to add ${orgName}.`
+ */
+export interface Speller {
+  (text: string): string;
+  (strings: TemplateStringsArray, ...values: unknown[]): string;
+}
 
 export function speller(spelling: Spelling): Speller {
-  return spelling === AMERICAN ? americanize : identity;
+  const respell = spelling === AMERICAN ? americanize : identity;
+  return ((first: string | TemplateStringsArray, ...values: unknown[]) => {
+    if (typeof first === "string") return respell(first);
+    let out = respell(first[0]);
+    for (let i = 0; i < values.length; i += 1) {
+      out += String(values[i]) + respell(first[i + 1]);
+    }
+    return out;
+  }) as Speller;
 }
 
 function identity(text: string): string {

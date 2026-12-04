@@ -44,6 +44,13 @@ function calleeName(node: Node): string | undefined {
   return undefined;
 }
 
+function tagName(node: Node): string | undefined {
+  const tag = node.tag;
+  if (tag?.type === "Identifier") return tag.name;
+  if (tag?.type === "MemberExpression" && tag.property?.type === "Identifier") return tag.property.name;
+  return undefined;
+}
+
 function elementName(node: Node | undefined): string | undefined {
   const name = node?.openingElement?.name;
   if (!name) return undefined;
@@ -55,6 +62,9 @@ function elementName(node: Node | undefined): string | undefined {
 function isWrapped(node: Node, functions: Set<string>, components: Set<string>): boolean {
   for (let current = node.parent; current; current = current.parent) {
     if (current.type === "CallExpression" && functions.has(calleeName(current) ?? "")) {
+      return true;
+    }
+    if (current.type === "TaggedTemplateExpression" && functions.has(tagName(current) ?? "")) {
       return true;
     }
     if (current.type === "JSXElement" && components.has(elementName(current) ?? "")) {
@@ -76,7 +86,6 @@ function isNonCopyPosition(node: Node): boolean {
     case "ImportExpression":
     case "TSLiteralType":
     case "TSEnumMember":
-    case "JSXAttribute":
       return true;
     case "Property":
       return parent.key === node && !parent.computed;
@@ -113,7 +122,7 @@ const rule = {
     type: "problem",
     docs: { description: "Product copy with a British spelling must go through the speller." },
     messages: {
-      wrap: "\"{{text}}\" has a British spelling. Wrap it, e.g. sp(\"…\") or <Sp>…</Sp>, so US users read American spelling.",
+      wrap: "\"{{text}}\" has a British spelling. Wrap it: <Sp>…</Sp>, sp(\"…\"), or sp`…` for a template, so US users read American spelling.",
     },
     schema: [
       {
@@ -146,13 +155,14 @@ const rule = {
     }
 
     function checkString(node: Node, text: string) {
+      if (isNonCopyPosition(node)) return;
       const position = jsxPosition(node);
       if (position?.child) return check(node, text);
       if (position?.attribute !== undefined) {
         if (attributes.has(position.attribute)) check(node, text);
         return;
       }
-      if (checkAll && !isNonCopyPosition(node)) check(node, text);
+      if (checkAll) check(node, text);
     }
 
     return {
@@ -163,7 +173,8 @@ const rule = {
         if (typeof node.value === "string") checkString(node, node.value);
       },
       TemplateLiteral(node: Node) {
-        if (node.parent?.type === "TaggedTemplateExpression") return;
+        // Another tag (css`…`, sql`…`) is not copy; ours is checked as wrapped.
+        if (node.parent?.type === "TaggedTemplateExpression" && !functions.has(tagName(node.parent) ?? "")) return;
         const text = node.quasis.map((q: Node) => q.value.cooked ?? "").join(" ");
         checkString(node, text);
       },

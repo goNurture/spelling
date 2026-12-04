@@ -8,6 +8,7 @@ import {
   parseSpelling,
   resolveSpelling,
   spell,
+  speller,
   spellingForCountry,
 } from "../src/index.js";
 
@@ -65,4 +66,12 @@ test("countryFromHeaders reads edge headers and skips unknown values", () => {
   assert.equal(countryFromHeaders(new Headers({ "cf-ipcountry": "XX", "x-vercel-ip-country": "IE" })), "IE");
   assert.equal(countryFromHeaders({ "x-vercel-ip-country": "GB" }), "GB");
   assert.equal(countryFromHeaders({}), undefined);
+});
+
+test("speller works as a function and as a template tag that skips values", () => {
+  const sp = speller("en-US");
+  assert.equal(sp("Organisation"), "Organization");
+  const org = "Colour Academy";
+  assert.equal(sp`Your organisation is ${org}, in colour.`, "Your organization is Colour Academy, in color.");
+  assert.equal(speller("en-GB")`Your organisation is ${org}.`, "Your organisation is Colour Academy.");
 });
