@@ -18,7 +18,8 @@ over identifiers, URLs or stored values.
    to a family (`-ise`, `-our`, doubled `l`), where you add just the stem and
    every ending is generated. Anything else goes in `words`.
 2. Run `npm run build:dictionary`, then `npm test` and `npm run test:ruby`.
-3. Commit both `source.json` and the generated `dictionary.json`, and tag a
+3. Commit `source.json` and the generated `dictionary.json` and
+   `src/dictionary.generated.ts`, and tag a
    release. Apps pick it up when they bump the version.
 
 Only add words whose British form is never correct American spelling. If a

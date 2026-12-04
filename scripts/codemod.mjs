@@ -15,7 +15,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
 
-import { hasBritishSpelling } from "../dist/src/index.js";
+import { hasBritishSpelling } from "../dist/index.js";
 
 const require = createRequire(resolve(process.cwd(), "package.json"));
 const ts = require("typescript");

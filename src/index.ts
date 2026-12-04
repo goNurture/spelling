@@ -7,7 +7,7 @@
 // over what people wrote themselves (session titles, answers, comments), and
 // never over identifiers, URLs or stored values.
 
-import dictionary from "../dictionary/dictionary.json" with { type: "json" };
+import { AMERICAN_SPELLING_COUNTRIES, WORDS } from "./dictionary.generated.js";
 
 /** British (the source spelling) or American. */
 export type Spelling = "en-GB" | "en-US";
@@ -21,10 +21,7 @@ export const DEFAULT_SPELLING: Spelling = BRITISH;
 /** Cookie a person's own choice is kept in, on sites without a profile. */
 export const SPELLING_COOKIE = "nurture_spelling";
 
-const WORDS: Readonly<Record<string, string>> = dictionary.words;
-const AMERICAN_COUNTRIES: ReadonlySet<string> = new Set(
-  dictionary.americanSpellingCountries,
-);
+const AMERICAN_COUNTRIES: ReadonlySet<string> = new Set(AMERICAN_SPELLING_COUNTRIES);
 
 // A run of letters. A word that is part of a path, address, file name or
 // identifier ("/organisation", "colour_id", "theme.colour", "a@centre.org") is

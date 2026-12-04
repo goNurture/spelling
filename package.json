@@ -2,12 +2,12 @@
   "name": "@gonurture/spelling",
   "version": "1.0.0",
   "description": "British/American spelling for Nurture product copy, from one shared word list.",
-  "main": "./dist/src/index.js",
+  "main": "./dist/index.js",
   "scripts": {
     "build:dictionary": "node scripts/build-dictionary.mjs",
-    "build": "node scripts/build-dictionary.mjs --check && tsc",
-    "prepare": "tsc",
-    "test": "tsc && node --test 'dist/test/*.test.js'",
+    "build": "node scripts/build-dictionary.mjs --check && tsc -p tsconfig.build.json",
+    "prepare": "tsc -p tsconfig.build.json",
+    "test": "tsc -p tsconfig.json && node --test 'dist-test/test/*.test.js'",
     "test:ruby": "ruby -Iruby/lib ruby/test/nurture_spelling_test.rb"
   },
   "devDependencies": {
@@ -19,24 +19,24 @@
   },
   "private": true,
   "type": "module",
-  "types": "./dist/src/index.d.ts",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/src/index.d.ts",
-      "default": "./dist/src/index.js"
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
     },
     "./react": {
-      "types": "./dist/src/react.d.ts",
-      "default": "./dist/src/react.js"
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
     },
     "./eslint": {
-      "types": "./dist/src/eslint.d.ts",
-      "default": "./dist/src/eslint.js"
+      "types": "./dist/eslint.d.ts",
+      "default": "./dist/eslint.js"
     },
     "./dictionary.json": "./dictionary/dictionary.json"
   },
   "files": [
-    "dist/src",
+    "dist",
     "dictionary",
     "scripts/codemod.mjs"
   ],
