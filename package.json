@@ -6,7 +6,6 @@
   "scripts": {
     "build:dictionary": "node scripts/build-dictionary.mjs",
     "build": "node scripts/build-dictionary.mjs --check && tsc -p tsconfig.build.json",
-    "prepare": "tsc -p tsconfig.build.json",
     "test": "tsc -p tsconfig.json && node --test 'dist-test/test/*.test.js'",
     "test:ruby": "ruby -Iruby/lib ruby/test/nurture_spelling_test.rb"
   },
