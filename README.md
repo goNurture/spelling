@@ -19,8 +19,8 @@ over identifiers, URLs or stored values.
    every ending is generated. Anything else goes in `words`.
 2. Run `npm run build:dictionary`, then `npm test` and `npm run test:ruby`.
 3. Commit `source.json` and the generated `dictionary.json` and
-   `src/dictionary.generated.ts`, and tag a
-   release. Apps pick it up when they bump the version.
+   `src/dictionary.generated.ts`. Apps pick it up when they bump the commit
+   they pin (`"@gonurture/spelling": "github:goNurture/spelling#<commit sha>"`).
 
 Only add words whose British form is never correct American spelling. If a
 generated form is also correct American spelling (`analyses`, `emphasis`), list
@@ -37,6 +37,17 @@ it under `keep`.
    (`cf-ipcountry` / `x-vercel-ip-country`, via `countryFromHeaders`).
    `americanSpellingCountries` in `source.json` lists the American ones.
 3. **A fallback**, such as the deployment's default. Otherwise British.
+
+## Installing
+
+Apps pin a commit of this repo:
+
+```json
+"@gonurture/spelling": "github:goNurture/spelling#<commit sha>"
+```
+
+The repo is private, so a build that installs it (Vercel, Docker, CI) needs
+read access to it, for example a GitHub token in the install step.
 
 ## TypeScript / React
 
@@ -94,7 +105,7 @@ Then run the lint rule and wrap what it lists by hand.
 
 ```ruby
 # Gemfile
-gem "nurture_spelling", git: "https://github.com/goNurture/spelling", tag: "v1.0.0"
+gem "nurture_spelling", git: "https://github.com/goNurture/spelling", ref: "<commit sha>"
 ```
 
 ```ruby
